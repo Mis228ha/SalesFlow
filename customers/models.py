@@ -3,6 +3,10 @@ from django.conf import settings
 # Create your models here.
 
 class Customer(models.Model):
+
+    def __str__(self):
+        return self.name
+    
     manager = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.SET_NULL,
