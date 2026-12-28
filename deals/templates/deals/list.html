@@ -11,27 +11,30 @@
     <a href="{% url 'deal_create' %}">Создать сделку</a>
 
     {% if messages %}
-    {% for message in messages %}
-        <p>{{ message }}</p>
-    {% endfor %}
+        {% for message in messages %}
+            <p>{{ message }}</p>
+        {% endfor %}
     {% endif %}
 
     {% for deal in deals %}
-        
         <div class="deal">
 
             <a href="{% url 'deal_update' deal.id %}">Редактировать</a>
+
+            <a href="{% url 'deal_stage_update' deal.id %}">Изменить стадию</a>
 
             <p>Менеджер: {{ deal.manager.username|default:"Не назначен" }}</p>
             <p>Название: {{ deal.title }}</p>
             <p>Клиент: {{ deal.customer.name }}</p>
             <p>Сумма: {{ deal.amount }}</p>
             <p>Стадия: {{ deal.get_stage_display }}</p>
+
         </div>
 
+        <hr>
     {% empty %}
         <p>Сделок пока нет.</p>
     {% endfor %}
-    
+
 </body>
 </html>

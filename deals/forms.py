@@ -17,3 +17,10 @@ class DealForm(forms.ModelForm):
             raise forms.ValidationError("Сумма сделки должна быть больше нуля.")
         
         return amount
+
+
+class DealStageForm(forms.Form):
+    stage = forms.ChoiceField(
+        label="Стадия сделки",
+        choices=Deal.Stage.choices,
+    )
